@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-deno",
+  "name": "Deno",
+  "description": "Deno version, shown inside a project with a deno.json or deno.jsonc.",
+  "target": "segment",
+  "variable": "pr_deno",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors",
+      "zpm-zsh/helpers"
+    ],
+    "commands": [
+      "deno"
+    ]
+  },
+  "settings": {
+    "PR_DENO_SYMBOL": {
+      "type": "string",
+      "default": "",
+      "description": "Symbol before the Deno version."
+    }
+  },
+  "variants": [
+    {
+      "id": "version",
+      "description": "Inside a Deno project: symbol and version in green.",
+      "when": {
+        "projects": "deno"
+      },
+      "sample": [
+        {
+          "text": "{PR_DENO_SYMBOL} ",
+          "style": [
+            "green",
+            "bold"
+          ]
+        },
+        {
+          "text": "2.1.4",
+          "style": [
+            "green",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "No deno.json or deno.jsonc up the tree, or deno missing.",
+      "sample": []
+    }
+  ]
+}
