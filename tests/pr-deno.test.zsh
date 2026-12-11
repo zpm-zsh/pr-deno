@@ -2,12 +2,12 @@
 source "${PROMPT_BUILDER:?set PROMPT_BUILDER to a zpm-zsh/prompt-builder checkout}/ci/harness.zsh"
 
 load_plugin colors
-load_plugin helpers
 
 local root="$(mktemp -d)"
 trap 'command rm -rf "$root"' EXIT
+export CALLS="$root/calls" TOOLCHAIN="$root/toolchain"
 mkdir -p "$root/bin" "$root/proj/sub" "$root/jsonc" "$root/plain"
-print -r -- $'#!/bin/sh\necho "deno 2.1.4 (stable, release, x86_64-unknown-linux-gnu)"\necho "v8 13.0.245.12-rusty"\necho "typescript 5.6.2"' >| "$root/bin/deno"
+print -r -- $'#!/bin/sh\necho x >> "$CALLS"\necho "deno 2.1.4 (stable, release, x86_64-unknown-linux-gnu)"\necho "v8 13.0.245.12-rusty"\necho "typescript 5.6.2"' >| "$root/bin/deno"
 chmod +x "$root/bin/deno"
 print '{}' >| "$root/proj/deno.json"
 print '{}' >| "$root/jsonc/deno.jsonc"
@@ -25,6 +25,11 @@ assert_eq 0 "$(plain "$pr_deno" | grep -c 'v8')" 'only the deno version is shown
 cd "$root/proj/sub"
 run_hooks
 assert_match '2\.1\.4' "$(plain "$pr_deno")" 'version shown in a subdirectory of the project'
+
+local calls_before=$(wc -l < "$root/calls")
+cd "$root/proj"
+run_hooks
+assert_eq "$calls_before" "$(wc -l < "$root/calls")" 'cd inside a project does not call deno again'
 
 cd "$root/jsonc"
 run_hooks

@@ -1,6 +1,6 @@
 # Plugin for ZSH who display Deno info
 
-Plugin creates a global variable `pr_deno` with the Deno version that can be displayed in prompts. It is shown only inside a project with a `deno.json` or `deno.jsonc` in the current or a parent directory. The version is read from the first line of `deno --version` and cached until the directory or the binary changes.
+Plugin creates a global variable `pr_deno` with the Deno version that can be displayed in prompts. It is shown only inside a project with a `deno.json` or `deno.jsonc` in the current or a parent directory. The version is read from the first line of `deno --version` and cached until the project root or the binary changes.
 
 ### Example
 
@@ -18,7 +18,7 @@ Set these before the prompt is drawn; they are read on every prompt.
 
 ## Installation
 
-### This plugin depends on [zsh-helpers](https://github.com/zpm-zsh/helpers) and [zsh-colors](https://github.com/zpm-zsh/colors)
+### This plugin depends on [zsh-colors](https://github.com/zpm-zsh/colors)
 
 If you don't use [zpm](https://github.com/zpm-zsh/zpm), install it manually and activate it before this plugin.
 If you use zpm you don’t need to do anything
